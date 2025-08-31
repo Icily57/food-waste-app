@@ -1,0 +1,70 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Waste App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- IntaSend SDK for Payment Button -->
+    <script src="https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Food Waste & Recipe Manager</h1>
+    </header>
+    <main>
+        <!-- Pantry Section -->
+        <section id="inventory-section">
+            <h2>Your Pantry</h2>
+            <form id="add-item-form">
+                <input type="text" id="item-name" placeholder="Item Name" required>
+                <input type="text" id="quantity" placeholder="Quantity">
+                <input type="date" id="expiry-date">
+                <button type="submit">Add Item</button>
+            </form>
+            <ul id="inventory-list"></ul>
+        </section>
+
+        <!-- Recipe Suggestions -->
+        <!-- <section id="recipe-section">
+            <h2>Recipe Suggestions</h2>
+            <button onclick="suggestRecipes()" class="btn btn-success">🍲 Suggest Recipes from Pantry</button>
+            <div id="recipe-results"></div>
+        </section> -->
+
+      <!-- Recipe Suggestions -->
+        <section id="recipe-section">
+            <h2>AI Recipe Generator</h2>
+            <input type="text" id="recipe-prompt" placeholder="Enter ingredients or a recipe idea..." required>
+            <button onclick="generateAIRecipe()" class="btn btn-success">✨ Generate Recipe</button>
+            <div id="recipe-results"></div>
+        </section>
+
+
+        <!-- Waste Analysis -->
+        <section id="waste-section">
+            <h2>Reduce Waste with AI</h2>
+            <form id="analyze-photo-form" enctype="multipart/form-data">
+                <input type="file" id="food-image" accept="image/*" required>
+                <button type="submit" class="btn btn-success">Analyze Photo</button>
+            </form>
+            <div id="analysis-results"></div>
+        </section>
+
+        <!-- Premium Recipes -->
+        <section id="premium-section">
+            <h2>Premium Recipes</h2>
+            <button class="intasend-pay-button" 
+                data-amount="500" 
+                data-currency="KES" 
+                data-email="test@example.com" 
+                data-redirect-url="https://your-app-url.com/success">
+                Buy Premium Access
+            </button>
+        </section>
+    </main>
+    
+    <!-- External JS -->
+    <script src="/static/main.js"></script>
+</body>
+</html>
